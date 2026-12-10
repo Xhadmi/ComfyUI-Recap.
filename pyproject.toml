@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-recap"
+description = "Your ComfyUI year in review, Wrapped-style: stats from your output folder (images, videos, audio, favourite models) and a vertical video with animated counters. Prompt nodes for MOSS-Image and MiniMax H3."
+version = "1.2.1"
+license = { text = "MIT" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/YOUR_USERNAME/ComfyUI-Recap"
+
+[tool.comfy]
+PublisherId = ""
+DisplayName = "ComfyUI Recap"
+Icon = ""

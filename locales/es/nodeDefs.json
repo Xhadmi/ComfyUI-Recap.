@@ -1,0 +1,256 @@
+{
+  "RecapScan": {
+    "display_name": "Recap · Escanear outputs",
+    "description": "Cuenta lo que has generado en el año (imágenes, vídeos, audios) y saca tus récords.",
+    "inputs": {
+      "year": {
+        "name": "año",
+        "tooltip": "Año a resumir (por fecha de modificación). 0 = todos."
+      },
+      "subfolders": {
+        "name": "subcarpetas"
+      },
+      "read_metadata": {
+        "name": "leer metadatos",
+        "tooltip": "Lee el workflow incrustado en los PNG para sacar modelos, LoRAs, resoluciones y palabras."
+      },
+      "max_metadata": {
+        "name": "máx. metadatos",
+        "tooltip": "Máximo de PNG a abrir (muestra aleatoria). 0 = todos."
+      },
+      "measure_duration": {
+        "name": "medir duración",
+        "tooltip": "Suma los minutos de vídeo y audio."
+      },
+      "language": {
+        "name": "idioma",
+        "tooltip": "Idioma del resumen de texto.",
+        "options": {
+          "en": "Inglés",
+          "es": "Español"
+        }
+      },
+      "folder": {
+        "name": "carpeta",
+        "tooltip": "Vacío = la carpeta output de ComfyUI."
+      },
+      "model_slide": {
+        "name": "diapositiva de modelo",
+        "tooltip": "Modelo favorito: por familia (Krea 2, FLUX.2 Klein…), por nombre de archivo o sin mostrar.",
+        "options": {
+          "family": "Familia (Krea 2, FLUX.2 Klein…)",
+          "filename": "Nombre de archivo",
+          "off": "No mostrar"
+        }
+      },
+      "lora_slide": {
+        "name": "diapositiva de LoRA",
+        "tooltip": "Muestra la diapositiva del LoRA favorito."
+      },
+      "top_word_slide": {
+        "name": "diapositiva de palabra top",
+        "tooltip": "Muestra la palabra que más escribes. Desactívalo si tus prompts son privados."
+      },
+      "max_slides": {
+        "name": "máx. diapositivas",
+        "tooltip": "Incluye portada y cierre. Si sobran, se quitan primero las menos interesantes."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "stats"
+      },
+      "1": {
+        "name": "resumen"
+      }
+    }
+  },
+  "RecapImagePrompts": {
+    "display_name": "Recap · Prompts de diapositivas (MOSS)",
+    "description": "Un prompt por diapositiva. 'prompts' es una lista: lo que conectes detrás (encoder, sampler, guardar) se ejecuta una vez por diapositiva.",
+    "inputs": {
+      "stats": {
+        "name": "stats"
+      },
+      "style": {
+        "name": "estilo",
+        "options": {
+          "neon": "Neón synthwave",
+          "fantasy": "Fantasía (pergamino y oro)",
+          "pop": "Pop plano (bloques de color)",
+          "custom": "Personalizado"
+        }
+      },
+      "mode": {
+        "name": "modo",
+        "tooltip": "Con texto: el modelo escribe las cifras. Solo fondo: el modelo pinta el fondo y el nodo Animar pone las cifras exactas encima.",
+        "options": {
+          "full_slide": "Diapositiva completa (con texto)",
+          "background_only": "Solo fondo (el texto lo pone Animar)"
+        }
+      },
+      "title": {
+        "name": "título"
+      },
+      "language": {
+        "name": "idioma",
+        "tooltip": "Idioma del texto de las diapositivas.",
+        "options": {
+          "en": "Inglés",
+          "es": "Español"
+        }
+      },
+      "width": {
+        "name": "ancho"
+      },
+      "height": {
+        "name": "alto"
+      },
+      "custom_style": {
+        "name": "estilo personalizado",
+        "tooltip": "Solo con estilo Personalizado: describe el fondo y la estética en inglés."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "prompts"
+      },
+      "1": {
+        "name": "negativo"
+      },
+      "2": {
+        "name": "ancho"
+      },
+      "3": {
+        "name": "alto"
+      },
+      "4": {
+        "name": "todos los prompts"
+      }
+    }
+  },
+  "RecapVideoPrompt": {
+    "display_name": "Recap · Prompt de vídeo (MiniMax H3)",
+    "description": "Prompt de un vídeo corto con tus cifras principales, en formato MiniMax H3 (T2VA o I2VA).",
+    "inputs": {
+      "stats": {
+        "name": "stats"
+      },
+      "style": {
+        "name": "estilo",
+        "options": {
+          "neon": "Neón synthwave",
+          "fantasy": "Fantasía (pergamino y oro)",
+          "pop": "Pop plano (bloques de color)",
+          "custom": "Personalizado"
+        }
+      },
+      "title": {
+        "name": "título"
+      },
+      "language": {
+        "name": "idioma",
+        "tooltip": "Idioma del texto en pantalla.",
+        "options": {
+          "en": "Inglés",
+          "es": "Español"
+        }
+      },
+      "duration": {
+        "name": "duración"
+      },
+      "first_frame": {
+        "name": "primer fotograma",
+        "tooltip": "Actívalo si le das al modelo de vídeo la portada (diapositiva 1) como primer fotograma (I2VA)."
+      },
+      "music": {
+        "name": "música"
+      },
+      "custom_style": {
+        "name": "estilo personalizado"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "prompt"
+      }
+    }
+  },
+  "RecapAnimate": {
+    "display_name": "Recap · Animar y guardar vídeo",
+    "description": "Monta el vídeo del Recap (MP4 vertical) con las cifras exactas animadas.",
+    "inputs": {
+      "mode": {
+        "name": "modo",
+        "tooltip": "Texto animado: no necesita ningún modelo. Fondos generados: tus fondos con las cifras exactas animadas encima. Tal cual: monta las diapositivas con zoom y fundidos.",
+        "options": {
+          "animated_text": "Texto animado (sin IA)",
+          "ai_backgrounds": "Fondos generados + texto animado",
+          "ai_slides": "Diapositivas generadas tal cual"
+        }
+      },
+      "look": {
+        "name": "look",
+        "tooltip": "Colores y tipografía del modo Texto animado.",
+        "options": {
+          "neon": "Neón",
+          "fantasy": "Fantasía",
+          "pop": "Pop"
+        }
+      },
+      "title": {
+        "name": "título"
+      },
+      "language": {
+        "name": "idioma",
+        "tooltip": "Idioma del texto del vídeo.",
+        "options": {
+          "en": "Inglés",
+          "es": "Español"
+        }
+      },
+      "width": {
+        "name": "ancho"
+      },
+      "height": {
+        "name": "alto"
+      },
+      "fps": {
+        "name": "fps"
+      },
+      "seconds_per_slide": {
+        "name": "segundos por diapositiva"
+      },
+      "darken_background": {
+        "name": "oscurecer fondo"
+      },
+      "filename": {
+        "name": "nombre de archivo"
+      },
+      "stats": {
+        "name": "stats"
+      },
+      "images": {
+        "name": "imágenes",
+        "tooltip": "Fondos o diapositivas, en orden (una por diapositiva)."
+      },
+      "slides_folder": {
+        "name": "carpeta de diapositivas",
+        "tooltip": "Alternativa a 'imágenes': carpeta con las imágenes, en orden alfabético. Relativa a output o ruta completa."
+      },
+      "audio": {
+        "name": "audio",
+        "tooltip": "Música opcional; se recorta a la duración del vídeo con un fundido final."
+      },
+      "font": {
+        "name": "fuente",
+        "tooltip": "Ruta a un .ttf/.otf propio (opcional)."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "ruta del vídeo"
+      }
+    }
+  }
+}

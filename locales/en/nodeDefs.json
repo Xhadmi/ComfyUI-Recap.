@@ -1,0 +1,256 @@
+{
+  "RecapScan": {
+    "display_name": "Recap · Scan outputs",
+    "description": "Counts what you generated this year (images, videos, audio) and finds your records.",
+    "inputs": {
+      "year": {
+        "name": "year",
+        "tooltip": "Year to summarise (by file modification date). 0 = all years."
+      },
+      "subfolders": {
+        "name": "subfolders"
+      },
+      "read_metadata": {
+        "name": "read metadata",
+        "tooltip": "Reads the workflow embedded in PNGs to find models, LoRAs, resolutions and words."
+      },
+      "max_metadata": {
+        "name": "max metadata",
+        "tooltip": "Maximum PNGs to open (random sample). 0 = all."
+      },
+      "measure_duration": {
+        "name": "measure duration",
+        "tooltip": "Adds up video and audio minutes."
+      },
+      "language": {
+        "name": "language",
+        "tooltip": "Language of the text summary.",
+        "options": {
+          "en": "English",
+          "es": "Spanish"
+        }
+      },
+      "folder": {
+        "name": "folder",
+        "tooltip": "Empty = ComfyUI's output folder."
+      },
+      "model_slide": {
+        "name": "model slide",
+        "tooltip": "Favourite model slide: by family (Krea 2, FLUX.2 Klein…), by file name, or off.",
+        "options": {
+          "family": "Family (Krea 2, FLUX.2 Klein…)",
+          "filename": "File name",
+          "off": "Off"
+        }
+      },
+      "lora_slide": {
+        "name": "LoRA slide",
+        "tooltip": "Show the favourite LoRA slide."
+      },
+      "top_word_slide": {
+        "name": "top word slide",
+        "tooltip": "Show the most-typed word slide. Turn off if your prompts are private."
+      },
+      "max_slides": {
+        "name": "max slides",
+        "tooltip": "Includes cover and ending. If there are more, the least interesting ones are dropped first."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "stats"
+      },
+      "1": {
+        "name": "summary"
+      }
+    }
+  },
+  "RecapImagePrompts": {
+    "display_name": "Recap · Slide prompts (MOSS)",
+    "description": "One prompt per slide. 'prompts' is a list: whatever you connect after it (encoder, sampler, save) runs once per slide.",
+    "inputs": {
+      "stats": {
+        "name": "stats"
+      },
+      "style": {
+        "name": "style",
+        "options": {
+          "neon": "Neon synthwave",
+          "fantasy": "Fantasy (parchment & gold)",
+          "pop": "Flat pop (colour blocks)",
+          "custom": "Custom"
+        }
+      },
+      "mode": {
+        "name": "mode",
+        "tooltip": "Full slide: the model writes the numbers. Background only: the model paints the background and the Animate node draws the exact numbers on top.",
+        "options": {
+          "full_slide": "Full slide (with text)",
+          "background_only": "Background only (Animate adds the text)"
+        }
+      },
+      "title": {
+        "name": "title"
+      },
+      "language": {
+        "name": "language",
+        "tooltip": "Language of the text on the slides.",
+        "options": {
+          "en": "English",
+          "es": "Spanish"
+        }
+      },
+      "width": {
+        "name": "width"
+      },
+      "height": {
+        "name": "height"
+      },
+      "custom_style": {
+        "name": "custom style",
+        "tooltip": "Only with the Custom style: describe the background and look in English."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "prompts"
+      },
+      "1": {
+        "name": "negative"
+      },
+      "2": {
+        "name": "width"
+      },
+      "3": {
+        "name": "height"
+      },
+      "4": {
+        "name": "all prompts"
+      }
+    }
+  },
+  "RecapVideoPrompt": {
+    "display_name": "Recap · Video prompt (MiniMax H3)",
+    "description": "Prompt for a short video with your headline numbers, in MiniMax H3 format (T2VA or I2VA).",
+    "inputs": {
+      "stats": {
+        "name": "stats"
+      },
+      "style": {
+        "name": "style",
+        "options": {
+          "neon": "Neon synthwave",
+          "fantasy": "Fantasy (parchment & gold)",
+          "pop": "Flat pop (colour blocks)",
+          "custom": "Custom"
+        }
+      },
+      "title": {
+        "name": "title"
+      },
+      "language": {
+        "name": "language",
+        "tooltip": "Language of the on-screen text.",
+        "options": {
+          "en": "English",
+          "es": "Spanish"
+        }
+      },
+      "duration": {
+        "name": "duration"
+      },
+      "first_frame": {
+        "name": "first frame",
+        "tooltip": "Turn on if you give the video model the cover (slide 1) as its first frame (I2VA)."
+      },
+      "music": {
+        "name": "music"
+      },
+      "custom_style": {
+        "name": "custom style"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "prompt"
+      }
+    }
+  },
+  "RecapAnimate": {
+    "display_name": "Recap · Animate & save video",
+    "description": "Builds the Recap video (vertical MP4) with the exact numbers animated.",
+    "inputs": {
+      "mode": {
+        "name": "mode",
+        "tooltip": "Animated text: no model needed. AI backgrounds: your generated backgrounds with the exact numbers animated on top. AI slides: assembles finished slides with zoom and fades.",
+        "options": {
+          "animated_text": "Animated text (no AI)",
+          "ai_backgrounds": "AI backgrounds + animated text",
+          "ai_slides": "AI slides as they are"
+        }
+      },
+      "look": {
+        "name": "look",
+        "tooltip": "Colours and typography for Animated text mode.",
+        "options": {
+          "neon": "Neon",
+          "fantasy": "Fantasy",
+          "pop": "Pop"
+        }
+      },
+      "title": {
+        "name": "title"
+      },
+      "language": {
+        "name": "language",
+        "tooltip": "Language of the text in the video.",
+        "options": {
+          "en": "English",
+          "es": "Spanish"
+        }
+      },
+      "width": {
+        "name": "width"
+      },
+      "height": {
+        "name": "height"
+      },
+      "fps": {
+        "name": "fps"
+      },
+      "seconds_per_slide": {
+        "name": "seconds per slide"
+      },
+      "darken_background": {
+        "name": "darken background"
+      },
+      "filename": {
+        "name": "filename"
+      },
+      "stats": {
+        "name": "stats"
+      },
+      "images": {
+        "name": "images",
+        "tooltip": "Backgrounds or slides, in order (one per slide)."
+      },
+      "slides_folder": {
+        "name": "slides folder",
+        "tooltip": "Alternative to 'images': a folder of images, in alphabetical order. Relative to output, or a full path."
+      },
+      "audio": {
+        "name": "audio",
+        "tooltip": "Optional music; trimmed to the video length with a fade-out."
+      },
+      "font": {
+        "name": "font",
+        "tooltip": "Path to your own .ttf/.otf (optional)."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "video path"
+      }
+    }
+  }
+}
