@@ -6,7 +6,7 @@ license = { text = "MIT" }
 dependencies = []
 
 [project.urls]
-Repository = "https://github.com/YOUR_USERNAME/ComfyUI-Recap"
+Repository = "https://github.com/Xhadmi/ComfyUI-Recap"
 
 [tool.comfy]
 PublisherId = ""
