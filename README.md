@@ -31,7 +31,7 @@ The interface (node names, inputs, tooltips and dropdowns) follows your ComfyUI 
 Open the Manager, choose **Install via Git URL** and paste:
 
 ```
-https://github.com/YOUR_USERNAME/ComfyUI-Recap
+https://github.com/Xhadmi/ComfyUI-Recap
 ```
 
 (If your Manager's security level blocks Git URLs, use option B or C.)
@@ -40,7 +40,7 @@ https://github.com/YOUR_USERNAME/ComfyUI-Recap
 
 ```
 cd ComfyUI/custom_nodes
-git clone https://github.com/YOUR_USERNAME/ComfyUI-Recap
+git clone https://github.com/Xhadmi/ComfyUI-Recap
 ```
 
 **Option C: ZIP**
