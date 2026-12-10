@@ -9,6 +9,6 @@ dependencies = []
 Repository = "https://github.com/Xhadmi/ComfyUI-Recap"
 
 [tool.comfy]
-PublisherId = ""
+PublisherId = "xadmai"
 DisplayName = "ComfyUI Recap"
 Icon = ""
