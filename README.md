@@ -83,7 +83,7 @@ The video prompt node writes a ~10-second prompt (cover, counter, images/videos/
 There are up to about 28 possible slides and `max slides` is 18 by default. When there are too many, the least interesting ones are dropped first (favourite size, hour, audio…). Raise `max slides`, or check the text summary: if a stat isn't there, there was no data for it (for example, no PNG metadata).
 
 **My favourite model shows a file name instead of a family.**
-The family is detected from the file and folder name. If it isn't recognised, the file name is used. Open an issue with the file name and I'll add it.
+The family is detected from the file and folder name. If it isn't recognised, the file name is used.
 
 **The dates look wrong.**
 The scan uses each file's modification date. If you copied your `output` folder from another drive, the dates may be those of the copy.
